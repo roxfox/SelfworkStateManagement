@@ -4,20 +4,63 @@ dei bottoni che permettano di incrementare o decrementare il valore
 Un componente Form che mostri un form con 2 campi di input
  (uno per il nome ed una per la mail). Al submit del form deve apparire una card che mostri il contenuto dei due campi input. Attenzione! Per far ciò sarà necessario lavorare sull’OnSubmit da passare al tag form (proprio come con OnChange o OnClick), catturando l’evento submit sarà necessario aggiungere il metodo preventDefault per impedire che si ricarichi la pagina => e.preventDefault()
 */
+//Rendere i componenti List e Form dei Compound Components
+
+
 
 import Counter from "./components/Counter";
+import List from "./components/List";
 import Form from "./components/Form";
 
 function App() {
   return (
     <div>
-      <h1>REACT STATE</h1>
+      <h1>React compound components</h1>
 
+      <h2>Counter</h2>
       <Counter />
 
       <hr />
 
-      <Form />
+      <h2>List</h2>
+
+      <List>
+        <List.Item>Primo elemento</List.Item>
+        <List.Item>Secondo elemento</List.Item>
+        <List.Item>Terzo elemento</List.Item>
+      </List>
+
+      <hr />
+
+      <h2>Form</h2>
+
+      <Form>
+        {({ name, setName, email, setEmail, submitted }) => (
+          <>
+            <Form.Input
+              type="text"
+              placeholder="Inserisci il nome"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+
+            <Form.Input
+              type="email"
+              placeholder="Inserisci la mail"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+
+            <Form.Button>Invia</Form.Button>
+
+            <Form.Card
+              name={name}
+              email={email}
+              submitted={submitted}
+            />
+          </>
+        )}
+      </Form>
     </div>
   );
 }
