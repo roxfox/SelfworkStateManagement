@@ -8,12 +8,18 @@ Un componente Form che mostri un form con 2 campi di input
   impedire che si ricarichi la pagina => e.preventDefault()
 */
 //Rendere i componenti List e Form dei Compound Components
+/* Aggiornare il progetto React con nuove features:
+Aggiungere un componente chiamato LoadingData.
+ Questo componente dovrà contenere un bottone il quale, 
+ al click, farà apparire una lista di utenti presi dall’API jsonplaceholder (visualizzare il nome e la mail dello user)>*/
 
 
 
 import Counter from "./components/Counter";
 import List from "./components/List";
 import Form from "./components/Form";
+import LoadingData from "./components/LoadingData";
+
 
 function App() {
   return (
@@ -64,6 +70,12 @@ function App() {
           </>
         )}
       </Form>
+
+      <hr />
+      
+      <h2>Loading Data</h2>
+      <LoadingData />
+
     </div>
   );
 }
